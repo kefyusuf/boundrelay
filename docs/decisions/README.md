@@ -24,3 +24,4 @@ Accepted decisions are not edited to change their meaning. A later decision supe
 | [D-018](D-018-m7-go-parity-stable-lessons.md) | Bound M7 to Go parity for the contract-stable showcase pair (M0 + M3) with zero dependencies | Accepted | 2026-11-04 |
 | [D-019](D-019-m8-langgraph-m3-mapping.md) | Bound M8 to a single non-authoritative LangGraph mapping of M3 with dependency isolation | Accepted | 2026-11-05 |
 | [D-020](D-020-v1-track-go-parity-and-mapping-set.md) | Record the v1.0 track's P4 (full Go parity, M7 authority extension to 38 keys) and P5 (four-mapping framework set) | Accepted | 2026-11-18 |
+| [D-021](D-021-v1-baseline-scope-and-trace-source-compatibility.md) | Define the v1.0 baseline as six runtime lessons (00–05) + P1–P5, superseding the original 00–10 target; widen the trace `source` enum additively in 1.0 to admit `go` | Accepted | 2026-12-11 |

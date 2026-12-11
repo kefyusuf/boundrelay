@@ -1,5 +1,4 @@
 from copy import deepcopy
-from pathlib import Path
 import re
 import yaml
 from .paths import ROOT,SCENARIO_PATH

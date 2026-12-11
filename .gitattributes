@@ -1,1 +1,5 @@
-*.go text eol=lf
+# Normalize every text file to LF in the repository and on checkout, on
+# every platform (matches .editorconfig). Prevents CRLF churn between
+# Windows development and Linux CI, which previously broke Go formatting
+# gates.
+* text=auto eol=lf

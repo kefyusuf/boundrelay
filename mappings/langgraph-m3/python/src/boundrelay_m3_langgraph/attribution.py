@@ -3,7 +3,6 @@
 Per-step latency = fixture table x attempts; totals = sum of steps. The
 same fixture tables as the canonical lessons, priced the same way.
 """
-from .fixtures import STEP_KINDS
 
 
 def step_kind(step_name):

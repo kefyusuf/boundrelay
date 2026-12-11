@@ -8,7 +8,6 @@ import shutil
 import subprocess
 import sys
 from jsonschema import Draft202012Validator, FormatChecker
-import yaml
 from tools.parity.normalize import normalize_result, normalized_trace, read_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]

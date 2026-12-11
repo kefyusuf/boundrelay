@@ -1,10 +1,24 @@
 from copy import deepcopy
+import json
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import tools.parity.verify_m0 as verifier
+from tools.parity.normalize import read_jsonl, validate_raw_events
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def raw_event(source: str = "go") -> dict[str, object]:
+    return {
+        "schema_version": "1.0", "event_id": "evt-1", "run_id": "run-1",
+        "sequence": 1, "type": "run.created",
+        "timestamp": "2026-09-30T00:00:00Z", "source": source, "data": {},
+    }
 
 
 def event(event_type: str, data: dict[str, object] | None = None) -> dict[str, object]:
@@ -228,6 +242,61 @@ cases:
             with patch.object(verifier, "SCENARIO_PATH", scenario_path):
                 with self.assertRaisesRegex(AssertionError, "one success case per route"):
                     verifier._scenario_cases()
+
+
+class RawEventSchemaTests(unittest.TestCase):
+    """Issue #46: the canonical schema must admit every supported emitter
+    (typescript/python/go) and raw validation must run before normalization."""
+
+    def test_source_enum_admits_all_supported_languages(self) -> None:
+        schema = json.loads(
+            (ROOT / "contracts/events/run-event.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(schema["properties"]["source"]["enum"],
+                         ["typescript", "python", "go"])
+        self.assertEqual(schema["properties"]["schema_version"]["const"], "1.0")
+
+    def test_raw_events_pass_for_each_supported_source(self) -> None:
+        for source in ("typescript", "python", "go"):
+            with self.subTest(source=source):
+                validate_raw_events([raw_event(source)], expected_source=source,
+                                    label=f"{source} raw")
+
+    def test_raw_validation_rejects_contract_violations(self) -> None:
+        cases = {}
+        unknown_source = raw_event(); unknown_source["source"] = "rust"
+        cases["unknown source"] = unknown_source
+        missing = raw_event(); del missing["run_id"]
+        cases["missing required field"] = missing
+        bad_timestamp = raw_event(); bad_timestamp["timestamp"] = "not-a-timestamp"
+        cases["invalid timestamp format"] = bad_timestamp
+        extra = raw_event(); extra["surprise"] = True
+        cases["additional property"] = extra
+        bad_sequence = raw_event(); bad_sequence["sequence"] = "1"
+        cases["sequence wrong type"] = bad_sequence
+        unknown_type = raw_event(); unknown_type["type"] = "run.exploded"
+        cases["unknown event type"] = unknown_type
+        for name, event in cases.items():
+            with self.subTest(case=name):
+                with self.assertRaisesRegex(ValueError, "canonical event schema"):
+                    validate_raw_events([event], label="test trace")
+
+    def test_raw_validation_rejects_source_mismatch(self) -> None:
+        with self.assertRaisesRegex(ValueError, "does not match expected source"):
+            validate_raw_events([raw_event("python")], expected_source="go",
+                                label="go raw")
+
+    @unittest.skipUnless(shutil.which("go"), "Go toolchain not available")
+    def test_actual_go_trace_satisfies_canonical_schema(self) -> None:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
+            trace = Path(directory) / "go.jsonl"
+            completed = subprocess.run(
+                ["go", "run", "./internal/m0/cmd", "--mode", "deterministic",
+                 "--case", "billing-duplicate-charge", "--trace", str(trace)],
+                cwd=str(ROOT / "go"), text=True, capture_output=True)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = read_jsonl(trace)
+            self.assertTrue(all(event["source"] == "go" for event in events))
+            validate_raw_events(events, expected_source="go", label="real Go trace")
 
 
 if __name__ == "__main__":

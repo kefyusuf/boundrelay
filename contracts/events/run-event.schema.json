@@ -67,9 +67,11 @@
     },
     "source": {
       "type": "string",
+      "description": "Emitting runtime. The enum was widened additively inside schema_version 1.0 when Go parity landed (D-018, extended to all lessons by D-020; recorded in D-021): the envelope fields and semantics are unchanged, existing typescript/python emitters and goldens are unaffected, and readers must reject any source outside this closed set instead of normalizing it away.",
       "enum": [
         "typescript",
-        "python"
+        "python",
+        "go"
       ]
     },
     "data": {

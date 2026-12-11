@@ -4,7 +4,7 @@ import json
 import math
 from jsonschema import Draft202012Validator,FormatChecker
 from .paths import ROOT
-from .types import RunStateDocument,ValidationResult,WorkerId,WorkerOutput,WorkerOutcome
+from .types import RunStateDocument,ValidationResult,WorkerId
 
 def load_schema(relative):
     return Draft202012Validator(json.loads((ROOT/relative).read_text(encoding='utf-8')),format_checker=FormatChecker())

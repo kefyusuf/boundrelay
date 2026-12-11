@@ -4,7 +4,6 @@ Per-step latency = fixture table x attempts; totals = sum of steps.
 The classify step is priced by the router mode (model_decision for
 model mode, route for code mode); receiver.<name> steps are handoffs.
 """
-from .fixtures import STEP_KINDS
 
 
 def step_kind(step_name, mode):

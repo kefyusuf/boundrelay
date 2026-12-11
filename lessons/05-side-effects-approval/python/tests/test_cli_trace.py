@@ -8,7 +8,6 @@ from pathlib import Path
 from boundrelay_m5.cli import parse_cli_options,run_cli
 from boundrelay_m5.effect_ledger import EffectLedger
 from boundrelay_m5.audit import AuditWriter
-from boundrelay_m5.state_store import load_run_state
 from boundrelay_m5.types import StateBinding
 
 SRC=Path(__file__).resolve().parents[1]/'src'

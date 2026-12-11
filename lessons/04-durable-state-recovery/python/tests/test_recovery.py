@@ -7,7 +7,7 @@ from boundrelay_m4.recovery import RunOptions,derive_pending,resume_run,replay_f
 from boundrelay_m4.state_store import StateStore,load_run_state
 from boundrelay_m4.collector import canonicalize_outcomes
 from boundrelay_m4.synthesizer import synthesize_brief
-from boundrelay_m4.types import WORKER_IDS,StateBinding,StateLoadError,WorkerDefinition,WorkerOutcome
+from boundrelay_m4.types import WORKER_IDS,StateBinding,StateLoadError,WorkerDefinition
 
 def binding(case_id):
     return StateBinding(case_id=case_id,execution_mode='parallel',requested_order_id='ORD-1001',concurrency_limit=2)

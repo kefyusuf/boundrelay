@@ -1,0 +1,62 @@
+version: 2
+updates:
+  # GitHub Actions: workflows are SHA-pinned; Dependabot proposes bumps.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+
+  # npm: one lockfile per lesson/mapping TypeScript tree.
+  - package-ecosystem: "npm"
+    directories:
+      - "/lessons/00-workflow-or-agent/typescript"
+      - "/lessons/01-bounded-tool-loop/typescript"
+      - "/lessons/02-routing-handoff/typescript"
+      - "/lessons/03-parallel-fanout-fanin/typescript"
+      - "/lessons/04-durable-state-recovery/typescript"
+      - "/lessons/05-side-effects-approval/typescript"
+      - "/mappings/mastra-m3/typescript"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      npm_and_yarn:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # pip: exact-pinned requirements (root) and per-lesson/mapping manifests.
+  - package-ecosystem: "pip"
+    directories:
+      - "/"
+      - "/lessons/00-workflow-or-agent/python"
+      - "/lessons/01-bounded-tool-loop/python"
+      - "/lessons/02-routing-handoff/python"
+      - "/lessons/03-parallel-fanout-fanin/python"
+      - "/lessons/04-durable-state-recovery/python"
+      - "/lessons/05-side-effects-approval/python"
+      - "/mappings/langgraph-m3/python"
+      - "/mappings/openai-m1/python"
+      - "/mappings/adk-m2/python"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      pip:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # Go: the canonical module is zero-dependency; the Eino mapping is not.
+  - package-ecosystem: "gomod"
+    directory: "/mappings/eino-m3/go"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    groups:
+      go:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

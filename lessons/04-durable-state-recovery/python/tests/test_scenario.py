@@ -1,4 +1,3 @@
-from copy import deepcopy
 import unittest
 import yaml
 from boundrelay_m4.paths import SCENARIO_PATH

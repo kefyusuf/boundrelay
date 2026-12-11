@@ -1,4 +1,3 @@
-import asyncio
 import tempfile
 import unittest
 from copy import deepcopy
@@ -35,7 +34,6 @@ class NaiveExampleTests(unittest.IsolatedAsyncioTestCase):
             naive=await execute_workers(ExecutorOptions(mode='parallel',input=WorkerInput(scenario.order_id),directory=directory,control=counting,observer=lambda event:None))
             naive_counts=[counts[worker_id] for worker_id in WORKER_IDS]
             self.assertEqual(naive_counts,[1,1,1])
-            naive_total=sum(naive_counts)+1
             resumed=await resume_run(RunOptions(case_id='parallel-clean-complete',trace_path='naive.jsonl',state_dir=tmp,sink=StubSink(),directory=directory,control=counting))
             resume_counts=[counts[worker_id] for worker_id in WORKER_IDS]
             self.assertEqual(resume_counts,[1,2,2])

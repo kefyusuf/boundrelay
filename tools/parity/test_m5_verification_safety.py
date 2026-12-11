@@ -139,7 +139,6 @@ class M5VerificationSafetyTests(unittest.TestCase):
         self.mutate(resolved,drop_marker)
         def add_marker(target):
             from boundrelay_m5.idempotency import effect_digest,effect_key
-            from boundrelay_m5.schemas import canonical_state_body
             payload={'operation':'cancel-and-refund','order_id':'ORD-1001','refund_amount_cents':4200,'currency':'EUR'}
             document=deepcopy(target['phases'][0]['state'])
             document['submit_marker']={'key':effect_key(payload),'payload_digest':effect_digest(payload)}

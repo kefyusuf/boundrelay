@@ -3,7 +3,6 @@ from dataclasses import asdict
 import json
 import os
 from pathlib import Path
-import platform
 import shutil
 import subprocess
 import sys
@@ -12,7 +11,7 @@ import tempfile
 from .normalize import normalize_event,normalize_result,read_jsonl
 from .verify_m2 import assert_clean_worktree,_revision
 from . import verify_m3 as m3gate
-from .verify_m3 import business_projection,expected_case
+from .verify_m3 import business_projection
 
 ROOT=Path(__file__).resolve().parents[2]
 PY_SRC=ROOT/'lessons/04-durable-state-recovery/python/src'

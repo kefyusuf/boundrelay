@@ -6,7 +6,6 @@ import yaml
 
 from .paths import FAKE_MODEL_PATH
 from .types import RouteDecisionProvider
-from .policy import classify_with_code
 
 
 class ScriptedRouteError(RuntimeError):

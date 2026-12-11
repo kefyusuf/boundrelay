@@ -1,0 +1,10 @@
+# Ruff configuration for BoundRelay's Python trees (tools/, scripts/,
+# lessons/, mappings/). Lint scope is deliberately correctness-oriented:
+# syntax errors (E9) and the full pyflakes set (F: undefined names, unused
+# imports/variables, redefinitions). Style formatting is NOT enforced here;
+# the codebase's established compact style (see scripts/verify_m*.py) is
+# left alone.
+target-version = "py314"
+
+[lint]
+select = ["E9", "F"]
