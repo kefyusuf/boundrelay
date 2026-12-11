@@ -80,6 +80,45 @@ class InspectorParseTests(unittest.TestCase):
             with self.assertRaises(inspector.TraceError):
                 inspector.read_trace(path)
 
+    def test_enums_match_canonical_schema(self):
+        schema = json.loads((ROOT / "contracts/events/run-event.schema.json")
+                            .read_text(encoding="utf-8"))
+        self.assertEqual(list(inspector.KNOWN_EVENT_TYPES),
+                         schema["properties"]["type"]["enum"])
+        self.assertEqual(list(inspector.KNOWN_SOURCES),
+                         schema["properties"]["source"]["enum"])
+
+    def test_contract_violations_fail_closed(self):
+        def mutated(**changes):
+            broken = dict(SAMPLE[0]); broken.update(changes); return broken
+        cases = {
+            "unknown event type": mutated(type="run.exploded"),
+            "non-string event type": mutated(type=7),
+            "invalid timestamp": mutated(timestamp="not-a-time"),
+            "naive timestamp": mutated(timestamp="2026-11-06T00:00:00"),
+            "date only timestamp": mutated(timestamp="2026-11-06"),
+            "extra envelope field": mutated(surprise=True),
+            "empty event_id": mutated(event_id=""),
+            "non-string run_id": mutated(run_id=42),
+            "bool sequence": mutated(sequence=True),
+            "float sequence": mutated(sequence=1.0),
+            "non-object data": mutated(data=[1]),
+            "non-string source": mutated(source=["python"]),
+        }
+        for name, broken in cases.items():
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "t.jsonl"
+                path.write_text(json.dumps(broken) + "\n", encoding="utf-8")
+                with self.assertRaises(inspector.TraceError):
+                    inspector.read_trace(path)
+
+    def test_source_change_mid_trace_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "t.jsonl"
+            write_trace(path, [SAMPLE[0], event(2, "run.started", source="go")])
+            with self.assertRaises(inspector.TraceError):
+                inspector.read_trace(path)
+
     def test_empty_trace_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "t.jsonl"
@@ -106,6 +145,20 @@ class InspectorRenderTests(unittest.TestCase):
         page = inspector.render(SAMPLE, result, "t.jsonl")
         self.assertIn("Attribution", page)
         self.assertIn("SUCCEEDED", page)
+
+    def test_partial_trace_is_labelled_not_completed(self):
+        page = inspector.render(SAMPLE[:3], None, "t.jsonl")
+        self.assertIn("partial (no terminal event", page)
+        complete = inspector.render(SAMPLE, None, "t.jsonl")
+        self.assertIn("complete (terminal event present)", complete)
+
+    def test_result_identity_mismatch_fails_closed(self):
+        with self.assertRaises(inspector.TraceError):
+            inspector.render(SAMPLE, {"run_id": "other-run"}, "t.jsonl")
+        with self.assertRaises(inspector.TraceError):
+            inspector.render(SAMPLE, {"schema_version": "9.9"}, "t.jsonl")
+        page = inspector.render(SAMPLE, {"run_id": "run-1"}, "t.jsonl")
+        self.assertIn("unverified companion document", page)
 
     def test_failure_rows_marked(self):
         events = SAMPLE[:4] + [event(5, "run.failed", data={"status": "FAILED",
@@ -147,6 +200,27 @@ class InspectorCliTests(unittest.TestCase):
             result.write_text("[1,2]\n", encoding="utf-8")
             completed = self.run_cli("--trace", str(trace), "--result", str(result))
             self.assertEqual(completed.returncode, 2)
+
+    def test_invalid_trace_writes_no_output_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            trace = Path(directory) / "t.jsonl"
+            out = Path(directory) / "t.html"
+            write_trace(trace, [event(1, "run.exploded")])
+            completed = self.run_cli("--trace", str(trace), "--out", str(out))
+            self.assertEqual(completed.returncode, 2)
+            self.assertFalse(out.exists())
+
+    def test_mismatched_result_writes_no_output_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            trace = Path(directory) / "t.jsonl"
+            out = Path(directory) / "t.html"
+            result = Path(directory) / "r.json"
+            write_trace(trace, SAMPLE)
+            result.write_text(json.dumps({"run_id": "other-run"}) + "\n", encoding="utf-8")
+            completed = self.run_cli("--trace", str(trace), "--result", str(result),
+                                     "--out", str(out))
+            self.assertEqual(completed.returncode, 2)
+            self.assertFalse(out.exists())
 
     def test_real_lesson_trace_renders(self):
         with tempfile.TemporaryDirectory() as directory:
