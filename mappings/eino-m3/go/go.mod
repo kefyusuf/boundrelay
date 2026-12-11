@@ -2,7 +2,7 @@ module boundrelay-m3-eino
 
 go 1.25.0
 
-require github.com/cloudwego/eino v0.9.22
+require github.com/cloudwego/eino v0.9.23
 
 require (
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
