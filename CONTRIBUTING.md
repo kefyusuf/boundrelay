@@ -49,7 +49,9 @@ npm ci --prefix lessons/00-workflow-or-agent/typescript        # repeat per less
   (`Closes #NN`) and the gates you ran with their outcomes.
 - Use conventional-style commits (`fix(contract): …`, `docs(release): …`).
 - CI must be green on every workflow (M0–M8 + P5 + quality) before merge;
-  `main` is protected — do not push to it directly.
+  `main` is branch-protected (required checks: `verify-m0`…`verify-m8`,
+  `verify-p5`, `ruff`, `workflow-hygiene`) — do not push to it directly;
+  the admin bypass exists for emergencies only and is not the workflow.
 - Update README/ROADMAP/decision docs in the same PR when behavior or scope
   claims change.
 

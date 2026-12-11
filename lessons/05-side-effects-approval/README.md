@@ -72,5 +72,5 @@ The twenty invariants (`M5-01`–`M5-20` in `invariants.yaml`) cover approval bi
 
 ## Limits
 
-No real networks or payment services, approval services, transactional outboxes, message queues, distributed locks, model-driven effects, timeouts, Go, MCP, or framework mappings. The approver is a scripted fixture decision.
+No real networks or payment services, approval services, transactional outboxes, message queues, distributed locks, model-driven effects, timeouts, or MCP in this lesson's TypeScript/Python core. The Go runtime for this lesson lives separately in `go/internal/m5` (D-020), framework mappings live under `mappings/`, and the approver is a scripted fixture decision.
 
