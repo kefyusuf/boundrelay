@@ -77,7 +77,7 @@ The authority captures a clean candidate revision, clears stale M3 output, and i
 
 The four required executor probes must have actual passed test identities; zero tests or discovery import errors cannot certify. Evidence is written to `.boundrelay/m3/verification-evidence.json` only after lower proofs match the starting revision and the final worktree is clean with unchanged HEAD. Any tracked change invalidates earlier proof. CI runs the same command on the exact candidate SHA and uploads `m3-verification-<revision>` including hidden files and raw traces.
 
-See [invariants.yaml](invariants.yaml), [accepted design](../../docs/superpowers/specs/2026-10-05-m3-bounded-fanout-fanin-design.md), and [implementation plan](../../docs/superpowers/plans/2026-10-05-m3-bounded-fanout-fanin.md). Local/CI evidence proves this finite offline lesson, not live service consistency, model behavior, production latency or recovery. Go, MCP, dynamic topology, real providers, external writes, persistence and runtime deadlines/cancellation remain outside M3.
+See [invariants.yaml](invariants.yaml), [accepted design](../../docs/superpowers/specs/2026-10-05-m3-bounded-fanout-fanin-design.md), and [implementation plan](../../docs/superpowers/plans/2026-10-05-m3-bounded-fanout-fanin.md). Local/CI evidence proves this finite offline lesson, not live service consistency, model behavior, production latency or recovery. MCP, dynamic topology, real providers, external writes, persistence and runtime deadlines/cancellation remain outside this lesson; persistence/recovery builds on M3 in M4, and the Go runtime for this lesson lives separately in `go/internal/m3` (D-018, extended by D-020).
 
 ## Exercises
 

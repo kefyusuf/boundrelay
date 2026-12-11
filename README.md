@@ -6,7 +6,7 @@
 
 **Phase:** v1.0 track (P1–P5) implemented on top of certified M0–M8; certify the checked-out revision with `python scripts/verify_m8.py` (M8→M0 chain) and the P5 mapping suites per [mappings/README.md](mappings/README.md).
 
-The v1.0 baseline is the six runtime lessons (00–05) plus M6–M8 and P1–P5, as defined by owner-approved [D-021](docs/decisions/D-021-v1-baseline-scope-and-trace-source-compatibility.md), which supersedes the original "lessons 00–10" target (lessons 06–10 were never specified in the foundation documents and are deferred, with their cross-cutting objectives absorbed by P1–P5). Baseline status is layered, per D-021: implemented and certified per revision; learner acceptance and a versioned release are still pending (issue #50) — new learners should start with the quickstart in [docs/release-evidence.md](docs/release-evidence.md).
+The v1.0 baseline is the six runtime lessons (00–05) plus M6–M8 and P1–P5, as defined by owner-approved [D-021](docs/decisions/D-021-v1-baseline-scope-and-trace-source-compatibility.md), which supersedes the original "lessons 00–10" target (lessons 06–10 were never specified in the foundation documents and are deferred, with their cross-cutting objectives absorbed by P1–P5). Baseline status is layered, per D-021: implemented and certified per revision; learner acceptance and a versioned release are still pending (tracked in [docs/release-evidence.md](docs/release-evidence.md)).
 
 M8 adds the first framework mapping per D-008: a non-authoritative LangGraph (Python) rebuild of the M3 `order-brief` fan-out/fan-in under `mappings/langgraph-m3/`, with an exactly-pinned dependency (langgraph 1.2.20), business-result parity for all six M3 cases against the unchanged goldens, dependency isolation proven by a fail-closed scan, and D-008's four questions (provided / retained / hidden / exit) answered with executable proof — including the centerpiece finding that bounded admission is not a first-class LangGraph primitive. The mapping suite runs inside the M8 authority, which chains M7→M0.
 
@@ -27,6 +27,23 @@ M2 adds an offline support-router → deterministic specialist handoff in TypeSc
 M0 remains the deterministic-vs-model routing baseline. M1 adds an offline, deterministic, read-only single-agent tool loop for the canonical `order-investigation` scenario: a direct function-call baseline, a bounded model–tool–observation loop, two typed read-only tools, hard model-step/token budgets, fail-closed validation, explicit timeout/execution failures, strict JSONL traces, and TypeScript/Python behavioral parity.
 
 The M1 certification gate runs the existing M0 authority first, then validates all eight M1 canonical cases in both languages. Passing evidence is bound to the exact Git revision and written under `.boundrelay/m1/`; GitHub Actions runs the same authority command on Node.js 24 and Python 3.14 and uploads `m1-verification-<revision>`.
+
+## Quickstart (one offline lesson)
+
+New learners need only Python 3.14 — no API key, no Node, no Go for this path. Network is used once to install the pinned packages; the lesson itself runs fully offline:
+
+```bash
+git clone https://github.com/kefyusuf/boundrelay.git
+cd boundrelay
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m pip install -r requirements-dev.txt
+python -m pip install -e lessons/00-workflow-or-agent/python
+python -m boundrelay_m0 --mode deterministic --case billing-duplicate-charge --trace trace.jsonl > result.json
+python tools/inspector.py --trace trace.jsonl --result result.json
+```
+
+You should see a result with `"status": "SUCCEEDED"` and `"selected_route": "billing"`, and `trace.html` rendering the complete event timeline. Then continue with [Lesson 00](lessons/00-workflow-or-agent/README.md). Maintainers: certify a revision with `python scripts/verify_m8.py` plus the P5 suites (below); CI additionally runs the ruff quality gate, all actions are SHA-pinned, `main` is branch-protected, and framework SDK pins are deliberate exact pins that Dependabot does not auto-bump (see [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/release-evidence.md](docs/release-evidence.md)).
 
 ## Verify M0 locally
 
@@ -237,6 +254,8 @@ Language implementations are expected to be idiomatic, not line-by-line translat
 - [Foundation design](docs/design/2026-09-02-foundation-design.md)
 - [Roadmap](ROADMAP.md)
 - [Decision index](docs/decisions/README.md)
+- [Release evidence and onboarding](docs/release-evidence.md)
+- [Changelog](CHANGELOG.md)
 - [Turkish overview](README.tr.md)
 
 ## License

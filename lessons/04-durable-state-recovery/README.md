@@ -73,5 +73,5 @@ The authority is `python scripts/verify_m4.py`: it chains the M3 (and therefore 
 
 ## Limits
 
-No real storage engine, network state, locking, timeouts, forced termination, automatic re-execution of failures, `UNKNOWN` outcomes, approval/idempotency, real providers, Go, MCP, or framework mappings. Those belong to later milestones; M5 owns side effects.
+No real storage engine, network state, locking, timeouts, forced termination, automatic re-execution of failures, `UNKNOWN` outcomes, approval/idempotency, real providers, MCP, or framework mappings in this lesson's TypeScript/Python core. Side effects and approval land in M5; the Go runtime for this lesson lives separately in `go/internal/m4` (D-020), and framework mappings live under `mappings/`.
 

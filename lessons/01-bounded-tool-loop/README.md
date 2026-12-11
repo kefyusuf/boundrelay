@@ -181,7 +181,7 @@ The loop buys controlled adaptability at the cost of more state transitions and 
 
 Do not use the agent loop when the caller already knows the exact operation and identifier, when a deterministic workflow can derive the next step reliably, when the environment cannot tolerate model latency or cost, or when policy requires a fixed rule path.
 
-Do not add mutating tools, retries, persistence, approval, idempotency, multi-agent routing, Go parity, MCP adapters, or real provider integration to this lesson. Those are later milestones with separate boundaries.
+Do not add mutating tools, retries, persistence, approval, idempotency, multi-agent routing, MCP adapters, or real provider integration to this lesson's TypeScript/Python core. Those concerns belong to later milestones or separate runtimes with their own boundaries (persistence in M4, approved effects in M5, and the Go runtime for this lesson in `go/internal/m1` per D-020).
 
 ## Exercises
 
