@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   verify:
+    name: verify-m8
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

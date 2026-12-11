@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   verify:
+    name: verify-m2
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
