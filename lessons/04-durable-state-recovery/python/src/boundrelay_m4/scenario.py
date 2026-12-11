@@ -2,7 +2,7 @@ from copy import deepcopy
 import re
 import yaml
 from .paths import ROOT,SCENARIO_PATH
-from .types import WORKER_IDS,CaseSpec,RecoveryControls,Scenario,WorkerId
+from .types import WORKER_IDS,CaseSpec,RecoveryControls,Scenario
 
 CASE_BASE=('case_id','execution_mode','worker_fixture','completion_order')
 CASE_OPTIONAL=('controls','replay_from_step','tampered_state')

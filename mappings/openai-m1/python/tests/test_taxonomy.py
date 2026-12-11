@@ -11,7 +11,7 @@ from pathlib import Path
 
 from agents import MaxTurnsExceeded, ModelBehaviorError
 
-from boundrelay_m1_openai import fixtures, mapping
+from boundrelay_m1_openai import mapping
 
 
 class ToolBoundaryTaxonomyTests(unittest.TestCase):

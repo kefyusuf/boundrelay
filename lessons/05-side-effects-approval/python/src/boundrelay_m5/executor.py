@@ -4,7 +4,7 @@ from .approval import require_approval
 from .idempotency import effect_digest,effect_key
 from .schemas import validate_worker_output
 from .types import (WORKER_IDS,WorkerExecutionError,WorkerInput,ExecutorOptions,
-    ExecutionSummary,WorkerId)
+    ExecutionSummary)
 
 class CrashSignal(Exception):
     pass

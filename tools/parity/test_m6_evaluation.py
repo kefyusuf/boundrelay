@@ -475,7 +475,7 @@ class M7LanguageExtensionTests(unittest.TestCase):
         # --all --languages ts,py,go runs every canonical scenario
         # three-language (38 three-language + 0 two-language = the
         # 38-PASS full run).
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True):
             def fake_flow(scenario_id, spec, workdir, languages=ev.DEFAULT_LANGUAGES):
                 return canned_flow(
                     languages=[ev.LANGUAGE_NAMES[token] for token in languages])

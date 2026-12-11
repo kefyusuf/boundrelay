@@ -1,0 +1,3 @@
+# Single-maintainer repository: every path is owned by the maintainer so
+# review ownership is explicit in PRs and required by branch protection.
+* @kefyusuf

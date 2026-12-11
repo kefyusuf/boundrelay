@@ -9,7 +9,7 @@ from .trace import TraceSink
 from .schemas import validate_run_result
 from .state_store import StateStore,load_run_state,load_run_state_document
 from .recovery import RunOptions,resume_run,replay_from as replay_from_snapshot,recorded_outcomes,derive_pending
-from .attribution import build_attribution,worker_records,restored_running
+from .attribution import build_attribution,worker_records
 from .types import WORKER_IDS,CaseSpec,ExecutorOptions,RunResult,StateBinding,WorkerInput
 
 def _context(binding:StateBinding,state_dir:str)->dict:

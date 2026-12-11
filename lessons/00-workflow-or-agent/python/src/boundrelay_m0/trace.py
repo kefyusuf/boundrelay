@@ -4,7 +4,6 @@ from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
-from typing import cast
 from uuid import uuid4
 
 from .schemas import validate_run_event

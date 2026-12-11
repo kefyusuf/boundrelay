@@ -238,3 +238,7 @@ Language implementations are expected to be idiomatic, not line-by-line translat
 - [Roadmap](ROADMAP.md)
 - [Decision index](docs/decisions/README.md)
 - [Turkish overview](README.tr.md)
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). Contributions are submitted under the same license (see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md)).

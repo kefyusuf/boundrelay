@@ -7,7 +7,7 @@ from .scenario import load_scenario
 from .schemas import validate_run_result
 from .state_store import StateStore,load_run_state,load_run_state_document
 from .synthesizer import synthesize_brief
-from .types import WORKER_IDS,Brief,CanonicalOutcomes,CaseSpec,ExecutorOptions,RunResult,RunStateDocument,StateBinding,WorkerId,WorkerInput,WorkerOutcome
+from .types import WORKER_IDS,CaseSpec,ExecutorOptions,RunResult,RunStateDocument,StateBinding,WorkerId,WorkerInput,WorkerOutcome
 
 RECORDING=('SUCCEEDED','FAILED')
 

@@ -5,3 +5,7 @@ __pycache__/
 node_modules/
 .boundrelay/
 .DS_Store
+# Local tooling state (not part of the repository)
+graft/
+.ignore
+.ruff_cache/
