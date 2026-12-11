@@ -6,6 +6,8 @@
 
 **Phase:** v1.0 track (P1–P5) implemented on top of certified M0–M8; certify the checked-out revision with `python scripts/verify_m8.py` (M8→M0 chain) and the P5 mapping suites per [mappings/README.md](mappings/README.md).
 
+The v1.0 baseline is the six runtime lessons (00–05) plus M6–M8 and P1–P5, as defined by owner-approved [D-021](docs/decisions/D-021-v1-baseline-scope-and-trace-source-compatibility.md), which supersedes the original "lessons 00–10" target (lessons 06–10 were never specified in the foundation documents and are deferred, with their cross-cutting objectives absorbed by P1–P5). Baseline status is layered, per D-021: implemented and certified per revision; learner acceptance and a versioned release are still pending (issue #50) — new learners should start with the quickstart in [docs/release-evidence.md](docs/release-evidence.md).
+
 M8 adds the first framework mapping per D-008: a non-authoritative LangGraph (Python) rebuild of the M3 `order-brief` fan-out/fan-in under `mappings/langgraph-m3/`, with an exactly-pinned dependency (langgraph 1.2.20), business-result parity for all six M3 cases against the unchanged goldens, dependency isolation proven by a fail-closed scan, and D-008's four questions (provided / retained / hidden / exit) answered with executable proof — including the centerpiece finding that bounded admission is not a first-class LangGraph primitive. The mapping suite runs inside the M8 authority, which chains M7→M0.
 
 The v1.0 track delivered the five sequenced packages (PRs #32–#42): P1 the production checklist with an executable linkage test, P2 the trace inspector, P3 the fault-injection labs, P4 the remaining Go ports (M1/M2/M4/M5 per [D-020](docs/decisions/D-020-v1-track-go-parity-and-mapping-set.md) — all 38 canonical case keys now reach three-language golden parity), and P5 the framework mapping set (OpenAI Agents SDK×M1, Google ADK×M2, Mastra×M3 (TS), Eino×M3 (Go), each isolated per D-008 with D-019's pattern). See [ROADMAP.md](ROADMAP.md) for the package table.
@@ -219,7 +221,7 @@ Language implementations are expected to be idiomatic, not line-by-line translat
 - **v0.1:** TypeScript and Python, lessons 00–05.
 - **v0.2:** Go parity for the stable lessons.
 - **v0.3:** Optional framework mappings and adapters.
-- **v1.0:** Production track, complete fault-injection labs, and a trace inspector.
+- **v1.0:** Production track, complete fault-injection labs, and a trace inspector — delivered as the six-lesson baseline defined in [D-021](docs/decisions/D-021-v1-baseline-scope-and-trace-source-compatibility.md) (the original 00–10 lesson target is superseded there).
 
 ## What this project is not
 

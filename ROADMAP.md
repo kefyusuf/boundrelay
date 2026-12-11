@@ -102,13 +102,24 @@ Mappings must show what the framework provides, what remains application respons
 
 ## v1.0 exit criteria
 
-- Lessons 00–10 complete in TypeScript and Python.
-- Stable lessons implemented in Go.
+The v1.0 baseline is defined by [D-021](docs/decisions/D-021-v1-baseline-scope-and-trace-source-compatibility.md) (owner-approved 2026-12-11), which supersedes the original "lessons 00–10" target: the foundation documents never specified lessons 06–10, and their cross-cutting objectives were absorbed by the named packages below. Five additional standalone lessons are deferred; building any of them requires its own design document and milestone decision.
+
+- Runtime lessons 00–05 complete in TypeScript and Python, with Go parity for the stable lessons (all 38 canonical case keys).
 - Offline deterministic mode for every lesson.
 - Shared trace inspector.
 - Fault-injection exercises.
 - Cross-language parity CI.
 - Production checklist covering state, recovery, side effects, permissions, observability, evaluation, and cost controls.
+- Framework mapping set (M8 LangGraph×M3 plus P5's four mappings) under the D-008 isolation rules.
+
+Baseline status, stated in distinct layers (D-021; do not conflate):
+
+| Layer | State |
+|---|---|
+| Implemented | Lessons 00–05, M6–M8, and P1–P5 on main |
+| Certified per revision | M8→M0 authority (`python scripts/verify_m8.py`) + separate P5 workflow suites — revision-bound CI evidence, not a release |
+| Learner acceptance | Pending: no independent learner walkthrough recorded yet (issue #50) |
+| Released | No version tag or release artifact yet; the auditable release evidence set is defined by issue #50 |
 
 ## v1.0 track — sequenced work packages
 
@@ -122,4 +133,4 @@ The milestone track (M0–M8) is complete and certified. The v1.0 exit criteria 
 | **P4 — Remaining Go ports** ✅ | Go runtimes for M1, M2, M4, M5 | Extends D-018's showcase-pair decision; three-language parity for 25 more case keys; authority extension inside `verify_m7.py` (all 38 case keys three-language), recorded in [D-020](docs/decisions/D-020-v1-track-go-parity-and-mapping-set.md) | P2 |
 | **P5 — Framework mappings** ✅ | OpenAI Agents SDK×M1, Google ADK×M2, Mastra×M3 (TS), Eino×M3 (Go) | Extends D-019's single-mapping pattern (LangGraph×M3 shipped as M8; no LangGraph×M4 mapping); one mapping per package increment, same isolation rules; recorded in [D-020](docs/decisions/D-020-v1-track-go-parity-and-mapping-set.md) | P1, P4 (for Eino) |
 
-Package order is by effort-per-value: P1 documents what exists, P2/P3 make it inspectable and teachable, P4/P5 expand language and framework coverage. Each package lands as its own reviewed PR series; nothing in the track changes the certified M0–M8 behavior. P1–P5 shipped as single reviewed PR series (#32–#42) with revision-bound CI evidence; the P4/P5 scope decisions are consolidated in D-020.
+Package order is by effort-per-value: P1 documents what exists, P2/P3 make it inspectable and teachable, P4/P5 expand language and framework coverage. Each package lands as its own reviewed PR series; nothing in the track changes the certified M0–M8 behavior. P1–P5 shipped as single reviewed PR series (#32–#42) with revision-bound CI evidence; the P4/P5 scope decisions are consolidated in D-020, and the six-lesson v1.0 baseline they complete is defined in D-021.
