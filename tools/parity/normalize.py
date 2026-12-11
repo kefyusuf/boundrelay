@@ -1,8 +1,47 @@
 import json
 from pathlib import Path
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 VOLATILE_EVENT_FIELDS = {"event_id", "run_id", "timestamp", "source"}
 VOLATILE_RESULT_FIELDS = {"run_id", "trace_path"}
+
+EVENT_SCHEMA_PATH = Path(__file__).resolve().parents[2] / "contracts/events/run-event.schema.json"
+_EVENT_VALIDATOR: Draft202012Validator | None = None
+
+
+def _event_validator() -> Draft202012Validator:
+    global _EVENT_VALIDATOR
+    if _EVENT_VALIDATOR is None:
+        schema = json.loads(EVENT_SCHEMA_PATH.read_text(encoding="utf-8"))
+        _EVENT_VALIDATOR = Draft202012Validator(schema, format_checker=FormatChecker())
+    return _EVENT_VALIDATOR
+
+
+def validate_raw_events(
+    events: list[dict[str, object]],
+    expected_source: str | None = None,
+    label: str = "trace",
+) -> None:
+    """Fail closed unless every raw event satisfies the canonical 1.0
+    envelope schema (contracts/events/run-event.schema.json), including
+    format checks. When expected_source is given, each event's source must
+    also match it. Normalization must never run before this check, so a
+    contract violation cannot be hidden by dropping volatile fields."""
+    validator = _event_validator()
+    for index, event in enumerate(events, start=1):
+        errors = sorted(validator.iter_errors(event), key=lambda error: list(error.absolute_path))
+        if errors:
+            first = errors[0]
+            where = ".".join(str(part) for part in first.absolute_path) or "<root>"
+            raise ValueError(
+                f"{label}: event {index} violates the canonical event schema at {where}: {first.message}"
+            )
+        if expected_source is not None and event.get("source") != expected_source:
+            raise ValueError(
+                f"{label}: event {index} source {event.get('source')!r} "
+                f"does not match expected source {expected_source!r}"
+            )
 
 
 def normalize_event(event: dict[str, object]) -> dict[str, object]:

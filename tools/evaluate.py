@@ -7,7 +7,8 @@ divergence, or a golden divergence is a tooling error (exit 2). Goldens are
 recorded only through --regenerate, which refuses to run on top of uncommitted
 tracked changes and prints a review-visible diff.
 
-Standalone tool: plain Python + PyYAML, no lesson imports.
+Standalone tool: plain Python + PyYAML + jsonschema (raw-envelope
+validation), no lesson imports.
 """
 from __future__ import annotations
 
@@ -25,6 +26,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.parity.normalize import validate_raw_events  # noqa: E402
 SCENARIOS = ("support-triage", "order-investigation", "support-handoff",
              "order-brief", "order-brief-recovery", "order-closure")
 GOLDEN_ROOT = ROOT / "fixtures/goldens"
@@ -170,7 +174,7 @@ def _cli_result(code: int, stdout: str, stderr: str, label: str) -> dict:
     return value
 
 
-def _read_trace(path: Path, label: str) -> list[dict]:
+def _read_trace(path: Path, label: str, expected_source: str | None = None) -> list[dict]:
     if not path.exists():
         raise ToolingError(f"{label}: trace file missing: {path}")
     events = []
@@ -181,6 +185,10 @@ def _read_trace(path: Path, label: str) -> list[dict]:
         if not isinstance(event, dict):
             raise ToolingError(f"{label}: trace records must be objects")
         events.append(event)
+    try:
+        validate_raw_events(events, expected_source=expected_source, label=label)
+    except ValueError as error:
+        raise ToolingError(str(error)) from error
     return events
 
 
@@ -231,7 +239,7 @@ def _phased_language_flow(scenario_id: str, case_key: str, workdir: Path,
             result = _cli_result(code, stdout, stderr, label)
             run_id = result.get("run_id")
         if trace.exists():
-            events += _read_trace(trace, label)
+            events += _read_trace(trace, label, expected_source=language)
     if result is None:
         raise ToolingError(f"{scenario_id}/{case_key}: no phase produced a result")
     return {"result": result, "events": events, "phases": phases}
@@ -268,7 +276,7 @@ def _run_language_flow(scenario_id: str, spec: dict, workdir: Path,
         args = ["--mode", str(spec["mode"]), *args]
     code, stdout, stderr = _spawn(_command(scenario_id, language, args))
     result = _cli_result(code, stdout, stderr, label)
-    return {"result": result, "events": _read_trace(trace, label)}
+    return {"result": result, "events": _read_trace(trace, label, expected_source=language)}
 
 
 def run_flow(scenario_id: str, spec: dict, workdir: Path,
@@ -343,6 +351,15 @@ def flow_evidence(flow: dict) -> dict:
     languages = flow.get("languages") or ["typescript", "python"]
     result_keys = [FLOW_KEYS[name][0] for name in languages]
     events_keys = [FLOW_KEYS[name][1] for name in languages]
+    # Raw-contract gate before any normalization/projection: a malformed
+    # envelope or an unexpected source is a tooling error even if the
+    # normalized projection would coincidentally match a golden.
+    for name, events_key in zip(languages, events_keys):
+        try:
+            validate_raw_events(flow[events_key], expected_source=name,
+                                label=f"{name} raw events")
+        except ValueError as error:
+            raise ToolingError(str(error)) from error
     projections = [project_result(flow[key]) for key in result_keys]
     sequences = [event_sequence(flow[key]) for key in events_keys]
     for index in range(1, len(languages)):

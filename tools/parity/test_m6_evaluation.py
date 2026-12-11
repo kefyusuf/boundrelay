@@ -38,11 +38,20 @@ M0_EVENTS = [
     {"type": "run.completed", "data": {}}]
 
 
+def full_events(source):
+    """M0_EVENTS shapes wrapped in the canonical 1.0 raw envelope."""
+    return [{"schema_version": "1.0", "event_id": f"evt-{index}-{source}",
+             "run_id": "run-1", "sequence": index, "type": event["type"],
+             "timestamp": "2026-09-30T00:00:00Z", "source": source,
+             "data": deepcopy(event["data"])}
+            for index, event in enumerate(M0_EVENTS, start=1)]
+
+
 def canned_flow(**overrides):
     flow = {"result": deepcopy(M0_RESULT), "ts_result": deepcopy(M0_RESULT),
             "go_result": deepcopy(M0_RESULT),
-            "events": deepcopy(M0_EVENTS), "ts_events": deepcopy(M0_EVENTS),
-            "go_events": deepcopy(M0_EVENTS)}
+            "events": full_events("python"), "ts_events": full_events("typescript"),
+            "go_events": full_events("go")}
     flow.update(overrides)
     return flow
 
@@ -69,6 +78,16 @@ class M6EvaluationSafetyTests(unittest.TestCase):
                                                "case_id": "billing-duplicate-charge",
                                                "mode": "model"}, Path(tempfile.mkdtemp()))
         self.assertIn("typescript", str(caught.exception))
+
+    def test_raw_schema_violation_is_not_hidden_by_normalization(self):
+        # Issue #46: source is a volatile field dropped by normalization, so
+        # only a pre-normalization raw check catches an unknown source.
+        bad_events = deepcopy(canned_flow()["go_events"])
+        bad_events[0]["source"] = "rust"
+        with self.assertRaises(ev.ToolingError) as caught:
+            ev.flow_evidence(canned_flow(languages=["typescript", "python", "go"],
+                                         go_events=bad_events))
+        self.assertIn("canonical event schema", str(caught.exception))
 
     def test_language_divergence_is_a_tooling_error(self):
         diverged = deepcopy(M0_RESULT)
