@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "boundrelay-m5"
 version = "0.0.0"
 requires-python = ">=3.14"
-dependencies = ["PyYAML==6.0.3", "jsonschema[format]==4.26.0"]
+dependencies = ["PyYAML==6.0.4", "jsonschema[format]==4.26.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
