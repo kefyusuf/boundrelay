@@ -105,7 +105,7 @@ The small, scenario-specific envelope makes failure boundaries inspectable witho
 
 ## When not to use this pattern
 
-If one named function can handle a known request with all required input, call it directly. This lesson does not justify model-backed receivers or a general-purpose multi-agent runtime. Retries, persistent recovery, side effects, approvals, parallelism, Go, real providers, MCP, and framework adapters belong to later accepted milestones.
+If one named function can handle a known request with all required input, call it directly. This lesson does not justify model-backed receivers or a general-purpose multi-agent runtime. Retries, persistent recovery, side effects, approvals, and parallelism belong to later milestones (M3–M5); the Go runtime for this lesson lives separately in `go/internal/m2` (D-020), and framework adapters live under `mappings/` (recorded scope in D-021).
 
 ## Exercises
 

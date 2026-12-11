@@ -14,6 +14,8 @@ certified per revision (see `docs/release-evidence.md`, D-021).
   2026-12-11, D-021).
 - `.github/dependabot.yml` covering npm, pip, gomod, and GitHub Actions
   ecosystems; GitHub Actions workflows are now pinned by full commit SHA.
+- Ruff quality gate (`quality.yml`: errors+pyflakes, py314) and a CI
+  hygiene check that fails on any tag-pinned action reference.
 - `docs/release-evidence.md`: same-revision release evidence set (rows A–D),
   learner quickstart, and maintainer full-verification path (issue #50).
 - D-021 decision record: six-lesson v1.0 baseline and trace-source
@@ -31,6 +33,12 @@ certified per revision (see `docs/release-evidence.md`, D-021).
 - Production checklist proof references use an explicit
   `inv:`/`fail:`/`probe:` convention with gate-ownership enforcement;
   inspector claim moved to its real P5 gate (issue #47).
+- Dependabot no longer auto-bumps the exact-pinned framework SDKs
+  (langgraph, openai-agents, google-adk, @mastra/core, eino) or the
+  setuptools build floor; library and transitive security updates still
+  flow (#66).
+- CI check names are unique per workflow (`verify-m0`…`verify-p5`), and
+  `main` branch protection requires all verification + quality checks.
 
 ### Security
 

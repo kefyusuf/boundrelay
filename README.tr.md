@@ -6,6 +6,8 @@
 
 **Aşama:** v1.0 takibi (P1–P5) sertifikalı M0–M8 üzerine uygulandı; mevcut revision'ı `python scripts/verify_m8.py` ile (M8→M0 zinciri) doğrulayın. P5 mapping suite'leri için [mappings/README.md](mappings/README.md) ve `.github/workflows/p5.yml` dosyasına bakın.
 
+**v1.0 baseline:** [D-021](docs/decisions/D-021-v1-baseline-scope-and-trace-source-compatibility.md) ile onaylanmış altı derslik (00–05) runtime müfredatı + M6–M8 + P1–P5; orijinal "lessons 00–10" hedefi bu kararla supersede edildi (06–10 dersleri foundation dokümanlarında hiç tanımlanmadı, deferred). Katmanlı durum: implemented ve revision bazında certified; learner acceptance ve versioned release beklemededir. Yeni başlayanlar [docs/release-evidence.md](docs/release-evidence.md) içindeki quickstart'tan başlamalıdır.
+
 M2, TypeScript ve Python'da offline support-router → deterministik specialist handoff ekler. Route kararı doğrulandıktan sonra sabit `0.80` güven eşiği uygulanır; sender intent, alıcının yalnızca `ticket_id + request_text` içeren girdisinden ayrı tutulur. Beş canonical senaryo code/model routing, düşük güven fallback, context loss ve erişilemeyen alıcıyı kapsar. Başarıda tam bir alıcı çağrılır; rejection durumunda çağrı ve retry yapılmaz. M2 doğrulaması M1'i alt milestone authority olarak korur.
 
 M3, üç bağımsız offline order-brief worker'ı, sıralı limit 1 / paralel limit 2, typed partial/all-failed sonuçları, tam canonical fan-in ve tek deterministic synthesizer ekler. M4, typed run-state dokümanı, write-ahead atomic checkpoint'ler, fail-closed resume/replay ve deterministik cancellation ekler; kaydedilen sonuçlar asla yeniden çalıştırılmaz. M5, projenin ilk mutating işlemi olan `order-closure`'u ekler: payload-digest'e bağlı approval, dosya destekli ledger ile anahtar-başına-once idempotency, append-only audit ve dış gerçeklik kanıtlanamadığında `UNKNOWN`.
@@ -56,7 +58,7 @@ python scripts/verify_m1.py
 
 M1 gate önce eski M1 evidence'ini temizler, M0 authority'yi çalıştırır, M1 contract ve iki dil testlerini doğrular, verifier-safety testlerini yürütür, sekiz canonical case'i iki CLI üzerinden çalıştırır ve normalize edilmiş result/trace eşitliğini kontrol eder. Başarılı çalışmada revision-bound evidence `.boundrelay/m1/verification-evidence.json` dosyasına yazılır.
 
-M1 bilinçli olarak offline ve read-only kalır. Real model provider, retry, mutating tool, persistence, approval/idempotency, Go parity, MCP/framework adapter veya ortak general-purpose runtime eklemez. Ayrıntılar için [Ders 01](lessons/01-bounded-tool-loop/README.md).
+M1 bilinçli olarak offline ve read-only kalır (TS/PY çekirdeği). Real model provider, retry, mutating tool, persistence, approval/idempotency, MCP/framework adapter veya ortak general-purpose runtime eklemez; Go runtime'ı P4 ile `go/internal/m1` altında ayrıca gelir ([D-020](docs/decisions/D-020-v1-track-go-parity-and-mapping-set.md)). Ayrıntılar için [Ders 01](lessons/01-bounded-tool-loop/README.md).
 
 ## M2'yi yerelde doğrulama
 
@@ -68,7 +70,7 @@ npm ci --prefix lessons/02-routing-handoff/typescript
 python scripts/verify_m2.py
 ```
 
-Kapı temiz Git worktree gerektirir, M1 üzerinden M0'ı da çalıştırır, iki M2 implementasyonunu ve beş CLI senaryosunun parity'sini doğrular. `HEAD` değişmemişse kanıt `.boundrelay/m2/verification-evidence.json` dosyasına yazılır. GitHub Actions aynı komutu çalıştırır ve `m2-verification-<revision>` artifact'ını yükler. Kurulum, event akışı, hata davranışı ve alıştırmalar için [Ders 02](lessons/02-routing-handoff/README.md). Alıcılar deterministik ve read-only kalır; gerçek provider, retry, persistence, side effect, Go, paralellik ve framework adapter kapsam dışındadır.
+Kapı temiz Git worktree gerektirir, M1 üzerinden M0'ı da çalıştırır, iki M2 implementasyonunu ve beş CLI senaryosunun parity'sini doğrular. `HEAD` değişmemişse kanıt `.boundrelay/m2/verification-evidence.json` dosyasına yazılır. GitHub Actions aynı komutu çalıştırır ve `m2-verification-<revision>` artifact'ını yükler. Kurulum, event akışı, hata davranışı ve alıştırmalar için [Ders 02](lessons/02-routing-handoff/README.md). Alıcılar deterministik ve read-only kalır; gerçek provider, retry, persistence, side effect, paralellik ve framework adapter bu dersin TS/PY çekirdeği dışında kalır (Go runtime'ı `go/internal/m2` altındadır, D-020).
 
 ## Proje kimliği
 
@@ -121,3 +123,7 @@ Dil implementasyonları aynı davranışı korur fakat kendi ekosistemlerine uyg
 M0 deterministic-vs-model routing kararını öğretir. M1 bunun üzerine bounded, read-only tek-agent tool loop ekler. Her iki milestone da TypeScript/Python parity ve revision-bound verification ile korunur; gerçek LLM/API anahtarı gerekmez.
 
 Detaylar için [foundation design](docs/design/2026-09-02-foundation-design.md) ve [roadmap](ROADMAP.md) dosyalarına bakın.
+
+## Lisans
+
+Apache License 2.0 ile lisanslıdır ([LICENSE](LICENSE)). Katkı için [CONTRIBUTING.md](CONTRIBUTING.md), güvenlik bildirimi için [SECURITY.md](SECURITY.md), değişiklik kaydı için [CHANGELOG.md](CHANGELOG.md) dosyalarına bakın.
