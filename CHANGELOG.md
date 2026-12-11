@@ -34,9 +34,10 @@ certified per revision (see `docs/release-evidence.md`, D-021).
   `inv:`/`fail:`/`probe:` convention with gate-ownership enforcement;
   inspector claim moved to its real P5 gate (issue #47).
 - Dependabot no longer auto-bumps the exact-pinned framework SDKs
-  (langgraph, openai-agents, google-adk, @mastra/core, eino) or the
-  setuptools build floor; library and transitive security updates still
-  flow (#66).
+  (langgraph, openai-agents, google-adk, @mastra/core, eino), the
+  setuptools build floor, or node-tooling majors (@types/node, vitest,
+  typescript); library minor/patch and transitive security updates still
+  flow (#66, #84, #85).
 - CI check names are unique per workflow (`verify-m0`…`verify-p5`), and
   `main` branch protection requires all verification + quality checks.
 
