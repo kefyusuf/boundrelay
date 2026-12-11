@@ -39,11 +39,11 @@ updates:
     ignore:
       - dependency-name: "@mastra/core"
       - dependency-name: "@types/node"
-        update-types: ["major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "vitest"
-        update-types: ["major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
-        update-types: ["major"]
+        update-types: ["version-update:semver-major"]
 
   # pip: exact-pinned requirements (root) and per-lesson/mapping manifests.
   - package-ecosystem: "pip"
