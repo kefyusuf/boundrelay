@@ -74,17 +74,20 @@ class CanonicalAssetTests(unittest.TestCase):
     def test_m0_workflow_uses_documented_gate_and_current_actions(self) -> None:
         workflow = (ROOT / ".github/workflows/m0.yml").read_text(encoding="utf-8")
         for expected in (
-            "actions/checkout@v7",
-            "actions/setup-node@v7",
-            "actions/setup-python@v7",
-            "actions/upload-artifact@v7",
             "ref: ${{ github.event.pull_request.head.sha || github.sha }}",
+            "persist-credentials: false",
             "name: m0-verification-${{ github.event.pull_request.head.sha || github.sha }}",
             "include-hidden-files: true",
             "python scripts/verify_m0.py",
             ".boundrelay/m0/",
         ):
             self.assertIn(expected, workflow)
+        # Actions are pinned by full commit SHA with the version kept as a
+        # trailing comment (supply-chain hardening); a bare "@v7" tag pin
+        # is mutable and must not return.
+        for action in ("checkout", "setup-node", "setup-python", "upload-artifact"):
+            self.assertRegex(workflow, rf"actions/{action}@[0-9a-f]{{40}} # v7")
+            self.assertNotIn(f"actions/{action}@v7", workflow)
 
     def test_typescript_configuration_matches_the_tsx_runtime(self) -> None:
         config = json.loads(
