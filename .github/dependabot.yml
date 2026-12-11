@@ -31,8 +31,19 @@ updates:
     # and upgrading it requires revalidating the Mastra mapping suite, so
     # it is upgraded deliberately, never by auto-bump. Transitive deps in
     # the committed lockfile still update (security fixes flow through).
+    # Tooling majors are likewise deliberate, repo-wide upgrades: @types/node
+    # tracks the Node 24 runtime (.nvmrc, engines), and vitest/typescript
+    # are pinned across all seven lesson/mapping lockfiles, so a major bump
+    # must land as one validated change, not seven per-directory PRs.
+    # Minor/patch updates of these packages still flow.
     ignore:
       - dependency-name: "@mastra/core"
+      - dependency-name: "@types/node"
+        update-types: ["major"]
+      - dependency-name: "vitest"
+        update-types: ["major"]
+      - dependency-name: "typescript"
+        update-types: ["major"]
 
   # pip: exact-pinned requirements (root) and per-lesson/mapping manifests.
   - package-ecosystem: "pip"
