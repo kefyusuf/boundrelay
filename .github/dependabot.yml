@@ -26,6 +26,13 @@ updates:
       npm_and_yarn:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # @mastra/core is an exact-pinned mapping baseline (D-008): its version
+    # is asserted by tools/contracts/test_p5c_contracts.py EXPECTED_SDK_PIN
+    # and upgrading it requires revalidating the Mastra mapping suite, so
+    # it is upgraded deliberately, never by auto-bump. Transitive deps in
+    # the committed lockfile still update (security fixes flow through).
+    ignore:
+      - dependency-name: "@mastra/core"
 
   # pip: exact-pinned requirements (root) and per-lesson/mapping manifests.
   - package-ecosystem: "pip"
@@ -48,6 +55,18 @@ updates:
       pip:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # Framework mapping SDKs are exact-pinned baselines (D-008), asserted
+    # by EXPECTED_*_PIN constants in tools/contracts/test_m8_contracts.py
+    # and test_p5*_contracts.py; upgrading them requires deliberately
+    # revalidating each mapping suite, so Dependabot must not bump them.
+    # setuptools is only a [build-system] floor (setuptools>=80) in every
+    # pyproject.toml; raising that floor changes nothing (build isolation
+    # installs the latest) and produced nine identical noise PRs.
+    ignore:
+      - dependency-name: "langgraph"
+      - dependency-name: "openai-agents"
+      - dependency-name: "google-adk"
+      - dependency-name: "setuptools"
 
   # Go: the canonical module is zero-dependency; the Eino mapping is not.
   - package-ecosystem: "gomod"
@@ -60,3 +79,9 @@ updates:
       go:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # Eino is an exact-pinned mapping baseline (D-008), asserted by
+    # EXPECTED_SDK_REQUIRE in tools/contracts/test_p5d_contracts.py;
+    # upgrade deliberately with the mapping suite, not by auto-bump.
+    # Transitive modules (e.g. jsonparser security fixes) still update.
+    ignore:
+      - dependency-name: "github.com/cloudwego/eino"
