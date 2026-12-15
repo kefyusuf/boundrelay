@@ -20,6 +20,10 @@ certified per revision (see `docs/release-evidence.md`, D-021).
   learner quickstart, and maintainer full-verification path (issue #50).
 - D-021 decision record: six-lesson v1.0 baseline and trace-source
   compatibility (issue #49).
+- Post-v1.0 roadmap stance recorded in `ROADMAP.md`: BoundRelay is a
+  personal tool outside the company AI plan; no findings in the December
+  2026 review, so keep as is and work on it only when it helps day-to-day
+  development (issue #88).
 
 ### Changed
 

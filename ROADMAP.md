@@ -134,3 +134,7 @@ The milestone track (M0–M8) is complete and certified. The v1.0 exit criteria 
 | **P5 — Framework mappings** ✅ | OpenAI Agents SDK×M1, Google ADK×M2, Mastra×M3 (TS), Eino×M3 (Go) | Extends D-019's single-mapping pattern (LangGraph×M3 shipped as M8; no LangGraph×M4 mapping); one mapping per package increment, same isolation rules; recorded in [D-020](docs/decisions/D-020-v1-track-go-parity-and-mapping-set.md) | P1, P4 (for Eino) |
 
 Package order is by effort-per-value: P1 documents what exists, P2/P3 make it inspectable and teachable, P4/P5 expand language and framework coverage. Each package lands as its own reviewed PR series; nothing in the track changes the certified M0–M8 behavior. P1–P5 shipped as single reviewed PR series (#32–#42) with revision-bound CI evidence; the P4/P5 scope decisions are consolidated in D-020, and the six-lesson v1.0 baseline they complete is defined in D-021.
+
+## Post-v1.0 stance — personal tool
+
+BoundRelay is a personal tool, outside the company AI plan (issue #88). The December 2026 review recorded no findings. The plan is therefore to keep the repository as is and work on it only when it helps day-to-day development; no further milestones or work packages are committed by this roadmap. This stance changes no certified behavior: the M0–M8 track and the v1.0 baseline above remain as implemented and certified per revision.
